@@ -80,6 +80,9 @@ add_definitions(
     -DQT_NO_FOREACH
 )
 
+# LXQt uses privates Qt modules intentionally, Disable the warning.
+set(QT_NO_PRIVATE_MODULE_WARNING ON)
+
 if (CMAKE_BUILD_TYPE MATCHES "Debug")
   add_definitions(-DQT_STRICT_ITERATORS)
 endif()
