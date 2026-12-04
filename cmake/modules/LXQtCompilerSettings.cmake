@@ -80,6 +80,10 @@ add_definitions(
     -DQT_NO_FOREACH
 )
 
+# LXQt uses privates Qt modules intentionally, Disable the warning.
+set(QT_NO_PRIVATE_MODULE_WARNING ON)
+
+
 if (CMAKE_BUILD_TYPE MATCHES "Debug")
   add_definitions(-DQT_STRICT_ITERATORS)
 endif()
@@ -194,6 +198,17 @@ set(CMAKE_CXX_STANDARD 20 CACHE STRING "C++ ISO Standard")
 set(CMAKE_C_STANDARD_REQUIRED True)
 set(CMAKE_C_EXTENSIONS OFF)
 set(CMAKE_C_STANDARD 99 CACHE STRING "C ISO Standard")
+
+
+#-----------------------------------------------------------------------------
+# Enable Qt Automatic:
+#   Meta Object Compiler
+#   User Interface Compiler
+#   Resource Compiler
+#-----------------------------------------------------------------------------
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTOUIC ON)
+set(CMAKE_AUTORCC ON)
 
 
 #-----------------------------------------------------------------------------
