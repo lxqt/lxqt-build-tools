@@ -212,6 +212,16 @@ set(CMAKE_AUTORCC ON)
 
 
 #-----------------------------------------------------------------------------
+# Use psition independent code (PIC and PIE) everywhere
+# On Linux and MacOS it's mandatory
+# It produces slightly larger binaries
+# PIE integrates cleanly with Address Space Layout Randomization (ASLR) to
+#   protect against buffer overflow exploits.
+#-----------------------------------------------------------------------------
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+
+
+#-----------------------------------------------------------------------------
 # Enable colored diagnostics for the CLang/Ninja combination
 #-----------------------------------------------------------------------------
 if (CMAKE_GENERATOR STREQUAL "Ninja" AND
